@@ -1,11 +1,11 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/app/components/ui/dialog"
+import { Button } from "@/app/components/ui/button"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/app/components/ui/select"
 import { getSupabaseBrowserClient } from "@/lib/supabase"
-import { useAuth } from "@/contexts/auth-context"
+import { useAuthStore } from "@/app/stores/auth-store"
 import { motion } from "framer-motion"
 
 type Career = {
@@ -19,7 +19,7 @@ export function CareerSelectionModal() {
   const [selectedCareer, setSelectedCareer] = useState<string>("")
   const [isOpen, setIsOpen] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
-  const { user, refreshSession } = useAuth()
+  const { user, refreshSession } = useAuthStore()
   const supabase = getSupabaseBrowserClient()
 
   useEffect(() => {

@@ -3,13 +3,13 @@
 import type React from "react"
 
 import { useState, useEffect } from "react"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import Link from "next/link"
 import { motion } from "framer-motion"
-import { useAuth } from "@/contexts/auth-context"
-import { CareerSelectionModal } from "@/components/career-selection-modal"
-import { Button } from "@/components/ui/button"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { useAuthStore } from "@/app/stores/auth-store"
+import { CareerSelectionModal } from "@/app/components/career-selection-modal"
+import { Button } from "@/app/components/ui/button"
+import { Avatar, AvatarFallback, AvatarImage } from "@/app/components/ui/avatar"
 import { BookOpen, Calendar, Search, Menu, X, LogOut, User } from "lucide-react"
 
 interface MainLayoutProps {
@@ -19,7 +19,8 @@ interface MainLayoutProps {
 export function MainLayout({ children }: MainLayoutProps) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
   const pathname = usePathname()
-  const { user, signOut } = useAuth()
+  const router = useRouter()
+  const { user, signOut } = useAuthStore()
 
   // Close sidebar on route change
   useEffect(() => {
@@ -30,6 +31,15 @@ export function MainLayout({ children }: MainLayoutProps) {
   const getUserInitials = () => {
     if (!user?.email) return "U"
     return user.email.charAt(0).toUpperCase()
+  }
+
+  const handleSignOut = async () => {
+    try {
+      await signOut()
+      router.push('/')
+    } catch (error) {
+      console.error('Error during sign out:', error)
+    }
   }
 
   const navItems = [
@@ -130,7 +140,7 @@ export function MainLayout({ children }: MainLayoutProps) {
                 variant="ghost"
                 size="sm"
                 className="flex-1 text-white hover:bg-purple-800/30"
-                onClick={() => signOut()}
+                onClick={handleSignOut}
               >
                 <LogOut className="h-4 w-4 mr-2" />
                 Salir
